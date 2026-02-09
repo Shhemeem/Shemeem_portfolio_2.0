@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Mohammed Shemeem - BCA Student, Web Developer, and Tech Entrepreneur.">
+    <title>Mohammed Shemeem | Creative Technologist</title>
+    
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Fixed Premium Color Theme: Terminal Green / Emerald */
+            --accent-primary: #10b981;
+            --accent-secondary: #4ade80;
+            --accent-glow: rgba(16, 185, 129, 0.4);
+            
+            --bg: #040405;
+            --surface: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.07);
+            --text: #f0fdf4;
+            --text-dim: #8e9a93;
+            
+            --font-main: 'Outfit', sans-serif;
+            --font-head: 'Syne', sans-serif;
+            --radius: 28px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        /* --- AMBIENT AURORA BACKGROUND --- */
+        .aura-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 50%, #08100c, #040405);
+        }
+
+        .aura {
+            position: absolute;
+            width: 75vw;
+            height: 75vw;
+            border-radius: 50%;
+            filter: blur(150px);
+            opacity: 0.2;
+            mix-blend-mode: screen;
+            animation: float 25s infinite alternate ease-in-out;
+        }
+
+        .aura-1 {
+            top: -15%;
+            left: -10%;
+            background: var(--accent-primary);
+        }
+
+        .aura-2 {
+            bottom: -15%;
+            right: -10%;
+            background: var(--accent-secondary);
+            animation-delay: -7s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(8%, 12%) scale(1.15); }
+        }
+
+        /* --- CUSTOM CURSOR --- */
+        .cursor {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            transition: transform 0.1s;
+        }
+
+        .cursor-outer {
+            position: fixed;
+            width: 36px;
+            height: 36px;
+            border: 1.5px solid rgba(16, 185, 129, 0.3);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1100px;
+            padding: 0.8rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(4, 4, 5, 0.6);
+            backdrop-filter: blur(24px);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+        }
+
+        .logo {
+            font-family: var(--font-head);
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: white;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-primary);
+            text-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+        }
+
+        /* --- HERO --- */
+        section {
+            padding: 140px 5%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .badge {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 0.6rem 1.4rem;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--accent-primary);
+            margin-bottom: 2.5rem;
+            backdrop-filter: blur(5px);
+        }
+
+        h1 {
+            font-family: var(--font-head);
+            font-size: clamp(3.5rem, 11vw, 8.5rem);
+            line-height: 0.85;
+            letter-spacing: -4px;
+            margin-bottom: 2.5rem;
+            background: linear-gradient(to bottom, #fff 50%, rgba(255,255,255,0.4));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-dim);
+            max-width: 650px;
+            margin-bottom: 4rem;
+            font-weight: 300;
+        }
+
+        /* --- BENTO GRID --- */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: minmax(220px, auto);
+            gap: 1.5rem;
+        }
+
+        .bento-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            transition: 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bento-item:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-8px) scale(1.01);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 20px 40px -20px var(--accent-glow);
+        }
+
+        .wide { grid-column: span 2; }
+        .tall { grid-row: span 2; }
+
+        .item-icon {
+            width: 54px;
+            height: 54px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: #040405;
+            box-shadow: 0 10px 20px -5px var(--accent-glow);
+        }
+
+        .bento-item h3 {
+            font-family: var(--font-head);
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+        }
+
+        .bento-item p {
+            color: var(--text-dim);
+            font-size: 1rem;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        /* --- STATS --- */
+        .stats-container {
+            display: flex;
+            gap: 4rem;
+            margin-top: 3.5rem;
+        }
+
+        .stat-card h4 {
+            font-size: 3.5rem;
+            font-family: var(--font-head);
+            color: white;
+            line-height: 1;
+        }
+
+        .stat-card span {
+            color: var(--text-dim);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        /* --- BUTTONS --- */
+        .cta-group {
+            display: flex;
+            gap: 1.2rem;
+        }
+
+        .primary-btn {
+            padding: 1.2rem 2.8rem;
+            background: var(--accent-primary);
+            color: #040405;
+            text-decoration: none;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: 0.4s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        .primary-btn:hover {
+            transform: scale(1.08);
+            background: var(--accent-secondary);
+            box-shadow: 0 15px 35px var(--accent-glow);
+        }
+
+        .secondary-btn {
+            padding: 1.2rem 2.8rem;
+            background: transparent;
+            color: white;
+            text-decoration: none;
+            border-radius: 100px;
+            font-weight: 600;
+            border: 1px solid var(--border);
+            transition: 0.4s;
+        }
+
+        .secondary-btn:hover {
+            border-color: var(--accent-primary);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .bento-grid { grid-template-columns: 1fr; }
+            .wide, .tall { grid-column: span 1; grid-row: span 1; }
+            h1 { font-size: 4.5rem; letter-spacing: -2px; }
+            nav { width: 95%; padding: 0.8rem 1.2rem; }
+            .nav-links { display: none; }
+            .cursor, .cursor-outer { display: none; }
+            * { cursor: auto !important; }
+            section { padding: 100px 6%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Layer -->
+    <div class="aura-container">
+        <div class="aura aura-1"></div>
+        <div class="aura aura-2"></div>
+    </div>
+
+    <!-- Interactive Elements -->
+    <div class="cursor"></div>
+    <div class="cursor-outer"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">SHEMEEM.DEV</div>
+        <div class="nav-links">
+            <a href="#home" class="nav-link">Home</a>
+            <a href="#work" class="nav-link">Work</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="badge">Open for Collaboration</div>
+            <h1>The Digital<br>Architect</h1>
+            <p>Mohammed Shemeem — BCA Scholar & Creative Technologist designing high-performance digital products with a focus on refined terminal aesthetics.</p>
+            <div class="cta-group">
+                <a href="#work" class="primary-btn">View My Work</a>
+                <a href="#contact" class="secondary-btn">Get in Touch</a>
+            </div>
+        </section>
+
+        <!-- Work Bento Grid -->
+        <section id="work">
+            <div style="margin-bottom: 5rem;">
+                <span style="color: var(--accent-primary); font-weight: 700; text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem;">Archive // 2024</span>
+                <h2 style="font-family: var(--font-head); font-size: 3.5rem; margin-top: 0.5rem; letter-spacing: -1.5px;">Curated Projects</h2>
+            </div>
+
+            <div class="bento-grid">
+                <!-- Main Project -->
+                <div class="bento-item wide tall">
+                    <div class="item-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>Xlora Ads</h3>
+                    <p>A sophisticated advertising platform utilizing Next.js for extreme performance and seamless user flow. Engineered with real-time analytics and predictive data visualization to redefine the marketing landscape.</p>
+                    <div style="margin-top: 2.5rem; display: flex; gap: 0.8rem; flex-wrap: wrap;">
+                        <span style="font-size: 0.75rem; border: 1px solid var(--border); padding: 0.4rem 1rem; border-radius: 50px; color: var(--accent-primary);">Next.js</span>
+                        <span style="font-size: 0.75rem; border: 1px solid var(--border); padding: 0.4rem 1rem; border-radius: 50px; color: var(--accent-primary);">GSAP</span>
+                        <span style="font-size: 0.75rem; border: 1px solid var(--border); padding: 0.4rem 1rem; border-radius: 50px; color: var(--accent-primary);">PostgreSQL</span>
+                    </div>
+                </div>
+
+                <!-- Secondary Project 1 -->
+                <div class="bento-item">
+                    <div class="item-icon" style="background: var(--surface); border: 1px solid var(--border); color: var(--accent-primary);"><i class="fas fa-gauge-high"></i></div>
+                    <h3>Mileage Quantum</h3>
+                    <p>Vehicle efficiency tracking with high-fidelity visualization and predictive fuel algorithms.</p>
+                </div>
+
+                <!-- Secondary Project 2 -->
+                <div class="bento-item">
+                    <div class="item-icon" style="background: var(--surface); border: 1px solid var(--border); color: var(--accent-primary);"><i class="fas fa-heart-pulse"></i></div>
+                    <h3>MediSync</h3>
+                    <p>A modern, HIPAA-compliant booking engine designed for private medical practitioners.</p>
+                </div>
+
+                <!-- Core Stats/About -->
+                <div class="bento-item wide">
+                    <h3>Design Philosophy</h3>
+                    <p>As a BCA student, my approach is "Functional Elegance." I strip away the noise to let the core functionality breathe within a premium digital wrapper.</p>
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <h4>3</h4>
+                            <span>Ventures</span>
+                        </div>
+                        <div class="stat-card">
+                            <h4>12+</h4>
+                            <span>Ships</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tertiary Project -->
+                <div class="bento-item tall">
+                    <div class="item-icon" style="background: white; color: black;"><i class="fas fa-palette"></i></div>
+                    <h3>Shem Artifacts</h3>
+                    <p>A digital studio exploring the intersection of generative design and UI patterns. We create premium assets that help developers build more expressive interfaces.</p>
+                </div>
+
+                <!-- Uplink Card -->
+                <div class="bento-item">
+                    <h3>Uplink</h3>
+                    <p>Have a bold vision? Let's discuss your next project.</p>
+                    <a href="mailto:contact@mohammedshemeem.com" style="color: white; margin-top: 2rem; display: block; text-decoration: none; font-weight: 600;">Reach out <i class="fas fa-arrow-right" style="margin-left: 10px; font-size: 0.8rem; color: var(--accent-primary);"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Call Section -->
+        <section id="contact" style="text-align: center; padding-top: 80px; padding-bottom: 120px;">
+            <h2 style="font-family: var(--font-head); font-size: clamp(2.5rem, 7vw, 6rem); margin-bottom: 3rem; letter-spacing: -2px;">Let's build the<br>extraordinary.</h2>
+            <div style="display: flex; justify-content: center; gap: 3.5rem; margin-top: 2rem; flex-wrap: wrap;">
+                <a href="#" class="nav-link" style="font-size: 1.1rem;"><i class="fab fa-github"></i> GitHub</a>
+                <a href="#" class="nav-link" style="font-size: 1.1rem;"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                <a href="#" class="nav-link" style="font-size: 1.1rem;"><i class="fab fa-twitter"></i> Twitter</a>
+            </div>
+        </section>
+    </main>
+
+    <footer style="padding: 5rem 5%; text-align: center; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 0.8rem; letter-spacing: 1px;">
+        &copy; 2024 Mohammed Shemeem. Built with intent in deep emerald and obsidian.
+    </footer>
+
+    <script>
+        // --- SMOOTH CUSTOM CURSOR ---
+        const cursor = document.querySelector('.cursor');
+        const cursorOuter = document.querySelector('.cursor-outer');
+
+        document.addEventListener('mousemove', (e) => {
+            const { clientX: x, clientY: y } = e;
+            cursor.style.transform = `translate(${x - 4}px, ${y - 4}px)`;
+            
+            // Outer ring follows with slight delay
+            cursorOuter.animate({
+                transform: `translate(${x - 18}px, ${y - 18}px)`
+            }, { duration: 350, fill: "forwards" });
+        });
+
+        // Interactive states for cursor
+        document.querySelectorAll('a, .bento-item, button').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                cursorOuter.style.borderColor = 'var(--accent-primary)';
+                cursorOuter.style.transform += ' scale(1.6)';
+                cursorOuter.style.background = 'rgba(16, 185, 129, 0.1)';
+            });
+            item.addEventListener('mouseleave', () => {
+                cursorOuter.style.borderColor = 'rgba(16, 185, 129, 0.3)';
+                cursorOuter.style.background = 'transparent';
+            });
+        });
+
+        // --- ENTRANCE REVEAL ANIMATIONS ---
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.bento-item, h1, .hero p, .hero .cta-group, h2').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(50px)';
+            el.style.transition = 'all 1s cubic-bezier(0.2, 1, 0.3, 1)';
+            observer.observe(el);
+        });
+
+        // Navigation smooth scroll handling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
